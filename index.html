@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ぱちゃの激褒め英単語</title>
+  <style>
+    :root {
+      --navy: #3d5a8e; --navy-dark: #2c4170; --navy-light: #5472a8;
+      --navy-bg: #edf0f8; --yellow: #f0c030; --yellow-light: #fff5c0;
+      --yellow-dark: #c89a10; --green: #4aaa76; --red: #e0566a;
+      --card: #fff; --text: #1a2d58; --muted: #7080a8; --border: #dde4f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', -apple-system, sans-serif; background: var(--navy-bg); color: var(--text); min-height: 100vh; }
+    #app { max-width: 440px; margin: 0 auto; padding: 24px 16px 60px; }
+
+    .hdr { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .back { background: var(--card); border: none; border-radius: 12px; width: 40px; height: 40px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,.08); flex-shrink: 0; }
+    .hdr h1 { font-size: 1.2rem; font-weight: 900; color: var(--navy); }
+    .hdr h2 { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+
+    .welcome { background: linear-gradient(135deg, var(--navy-dark), var(--navy-light)); border-radius: 20px; padding: 18px 20px; margin-bottom: 14px; color: #fff; text-align: center; }
+    .welcome .w-emoji { font-size: 1.8rem; margin-bottom: 6px; }
+    .welcome .w-msg { font-size: 1rem; font-weight: 800; }
+
+    .howto { background: var(--card); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(61,90,142,.08); }
+    .howto-title { font-size: .72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+    .howto-step { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+    .howto-step:last-child { margin-bottom: 0; }
+    .step-num { background: var(--navy); color: #fff; border-radius: 50%; width: 24px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 800; }
+    .step-body { flex: 1; padding-top: 2px; }
+    .step-main { font-size: .9rem; font-weight: 700; color: var(--text); }
+    .step-badge { display: inline-block; margin-top: 3px; background: var(--yellow-light); color: var(--yellow-dark); font-size: .68rem; font-weight: 800; padding: 2px 8px; border-radius: 100px; border: 1px solid #e8d060; }
+
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { background: var(--card); border-radius: 14px; padding: 14px 10px; text-align: center; box-shadow: 0 2px 8px rgba(61,90,142,.08); }
+    .stat-n { font-size: 1.9rem; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+    .stat-l { font-size: .68rem; color: var(--muted); font-weight: 600; }
+    .c-n { color: var(--navy); } .c-y { color: var(--yellow-dark); } .c-g { color: var(--green); }
+
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 16px; padding: 15px 20px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform .1s, filter .15s; width: 100%; margin-bottom: 10px; }
+    .btn:last-child { margin-bottom: 0; }
+    .btn:active { transform: scale(.96); }
+    .btn-primary { background: linear-gradient(135deg, var(--navy-dark), var(--navy-light)); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-yellow { background: linear-gradient(135deg, #f0c030, #f5d060); color: #5a3c00; }
+    .btn-ghost { background: var(--card); color: var(--text); box-shadow: 0 2px 8px rgba(61,90,142,.1); }
+    .btn-green { background: #d8f5e8; color: #236b45; }
+    .btn-red   { background: #fde8ec; color: #b03048; }
+    .btn-navy-light { background: #e8edf8; color: var(--navy); }
+    .btn-sm { padding: 10px 16px; font-size: .88rem; border-radius: 12px; margin-bottom: 0; }
+    .btn-xs { padding: 7px 12px; font-size: .78rem; border-radius: 10px; margin-bottom: 0; width: auto; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .card { background: var(--card); border-radius: 18px; padding: 20px; box-shadow: 0 2px 8px rgba(61,90,142,.08); margin-bottom: 12px; }
+    .fg { margin-bottom: 14px; }
+    label { display: block; font-size: .72rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .07em; }
+    input[type=text], textarea { width: 100%; padding: 13px 14px; border: 2px solid var(--border); border-radius: 12px; font-size: 1rem; color: var(--text); outline: none; transition: border-color .15s; background: #f7f9fd; font-family: inherit; }
+    input[type=text]:focus, textarea:focus { border-color: var(--navy); background: #fff; }
+    textarea { resize: vertical; min-height: 70px; }
+
+    .img-upload-area { border: 2px dashed var(--border); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; transition: border-color .15s; background: #f7f9fd; }
+    .img-upload-area:hover { border-color: var(--navy); }
+    .img-upload-area input { display: none; }
+    .img-upload-label { font-size: .85rem; color: var(--muted); cursor: pointer; }
+    .img-preview { width: 100%; max-height: 180px; object-fit: contain; border-radius: 10px; margin-top: 10px; display: block; }
+    .img-clear-btn { font-size: .75rem; color: var(--red); background: none; border: none; cursor: pointer; margin-top: 6px; font-weight: 700; }
+
+    .section-label { font-size: .72rem; color: var(--muted); font-weight: 700; margin-bottom: 8px; padding-left: 2px; }
+    .recent-item { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 6px; box-shadow: 0 1px 4px rgba(61,90,142,.07); }
+    .ri-en { font-weight: 800; font-size: .95rem; color: var(--navy); }
+    .ri-ja { font-size: .82rem; color: var(--muted); margin-top: 2px; }
+
+    .divider { display: flex; align-items: center; gap: 10px; margin: 14px 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .divider span { font-size: .75rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+    .q-sub { font-size: .78rem; color: var(--muted); text-align: center; margin-bottom: 14px; font-weight: 600; }
+    .word-card { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); border-radius: 24px; padding: 40px 24px; text-align: center; margin-bottom: 14px; color: #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(44,65,112,.25); transition: transform .1s; }
+    .word-card:active { transform: scale(.98); }
+    .word-card.no-tap { cursor: default; padding: 28px 24px; }
+    .word-en { font-size: 2.1rem; font-weight: 900; letter-spacing: -.02em; }
+    .tap-hint { font-size: .8rem; opacity: .7; margin-top: 10px; }
+
+    .progress { display: flex; gap: 8px; justify-content: center; align-items: center; margin-bottom: 14px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--border); background: transparent; transition: all .25s; }
+    .dot.on { background: var(--yellow); border-color: var(--yellow-dark); box-shadow: 0 0 6px rgba(240,192,48,.5); }
+    .progress-label { font-size: .72rem; color: var(--muted); margin-left: 4px; font-weight: 600; }
+
+    .hint-toggle { display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--yellow-light); border: 1px solid #e8d060; border-radius: 100px; padding: 7px 16px; font-size: .8rem; font-weight: 700; color: var(--yellow-dark); cursor: pointer; width: auto; margin: 0 auto 14px; }
+    .hint-area { background: #f0f4ff; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; border: 1px solid var(--border); }
+    .hint-area-title { font-size: .68rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 8px; }
+    .hint-text-display { font-size: .9rem; color: var(--text); line-height: 1.6; margin-bottom: 8px; }
+    .hint-img-display { width: 100%; max-height: 200px; object-fit: contain; border-radius: 8px; }
+
+    .meaning-box { background: var(--card); border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(61,90,142,.08); }
+    .meaning-label { font-size: .68rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 8px; }
+    .meaning-text { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+    .meaning-question { font-size: .88rem; color: var(--muted); margin-top: 10px; font-weight: 600; }
+
+    .encourage { border-radius: 14px; padding: 14px 16px; text-align: center; margin-bottom: 14px; font-weight: 800; font-size: 1rem; }
+    .enc-good { background: var(--yellow-light); color: #7a5500; border: 1px solid #e8d060; }
+    .enc-ok   { background: #e8edf8; color: var(--navy); }
+    .enc-god  { font-size: 4.5rem !important; padding: 10px !important; line-height: 1; }
+
+    .mastery-check { background: linear-gradient(135deg, #fff8d8, var(--yellow-light)); border: 1px solid #e8d060; border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 14px; }
+    .mastery-check .mc-emoji { font-size: 2rem; margin-bottom: 8px; }
+    .mastery-check .mc-title { font-size: 1rem; font-weight: 800; color: #5a3c00; margin-bottom: 4px; }
+    .mastery-check .mc-sub { font-size: .82rem; color: #7a5500; margin-bottom: 14px; }
+
+    .graduation { background: linear-gradient(135deg, #edf0f8, var(--yellow-light)); border-radius: 20px; padding: 28px 20px; text-align: center; margin-bottom: 14px; border: 1px solid #e0d878; }
+    .graduation .g-emoji { font-size: 3rem; margin-bottom: 10px; }
+    .graduation .g-title { font-size: 1.1rem; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+    .graduation .g-word { font-size: .9rem; color: var(--muted); }
+
+    .rest-card { background: linear-gradient(135deg, var(--navy-dark), var(--navy-light)); border-radius: 24px; padding: 40px 24px; text-align: center; margin-bottom: 20px; color: #fff; }
+    .rest-card .r-emoji { font-size: 3rem; margin-bottom: 12px; }
+    .rest-card .r-title { font-size: 1.2rem; font-weight: 900; margin-bottom: 8px; }
+    .rest-card .r-sub { font-size: .88rem; opacity: .8; }
+
+    .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+    .empty .ico { font-size: 3rem; margin-bottom: 12px; }
+    .empty p { font-size: .95rem; margin-bottom: 20px; font-weight: 600; }
+    .celeb { text-align: center; padding: 48px 20px; }
+    .celeb .ico { font-size: 4rem; margin-bottom: 14px; }
+    .celeb h2 { font-size: 1.4rem; font-weight: 900; color: var(--navy); margin-bottom: 8px; }
+    .celeb p { color: var(--muted); margin-bottom: 24px; font-size: .92rem; font-weight: 600; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab { padding: 7px 14px; border-radius: 100px; border: none; background: transparent; color: var(--muted); font-size: .8rem; font-weight: 700; cursor: pointer; transition: all .15s; }
+    .tab.on { background: var(--navy); color: #fff; }
+
+    .witem { background: var(--card); border-radius: 14px; padding: 13px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; box-shadow: 0 1px 4px rgba(61,90,142,.07); }
+    .witem-text { flex: 1; min-width: 0; }
+    .witem-en { font-weight: 800; font-size: .95rem; color: var(--navy); }
+    .witem-ja { font-size: .82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sdots { display: flex; gap: 4px; }
+    .sdot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--border); }
+    .sdot.on { background: var(--yellow); border-color: var(--yellow-dark); }
+    .badge { font-size: .68rem; font-weight: 800; background: var(--yellow-light); color: var(--yellow-dark); padding: 3px 10px; border-radius: 100px; white-space: nowrap; border: 1px solid #e0d060; }
+    .witem-actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .icon-btn { background: none; border: none; font-size: 1rem; cursor: pointer; opacity: .35; transition: opacity .15s; padding: 4px; }
+    .icon-btn:hover { opacity: 1; }
+
+    .ocr-loading { text-align: center; padding: 40px 20px; }
+    .ocr-loading .spin { font-size: 2.5rem; animation: spin 1s linear infinite; display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ocr-loading p { color: var(--muted); font-size: .9rem; margin-top: 12px; font-weight: 600; }
+    .ocr-pair { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .ocr-pair input { padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: .88rem; color: var(--text); background: #f7f9fd; outline: none; }
+    .ocr-pair input:focus { border-color: var(--navy); }
+    .ocr-pair .remove-btn { background: none; border: none; font-size: 1.1rem; cursor: pointer; opacity: .4; }
+    .ocr-pair .remove-btn:hover { opacity: 1; }
+    .ocr-count { font-size: .8rem; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+
+    .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--navy-dark); color: #fff; padding: 11px 24px; border-radius: 100px; font-size: .88rem; font-weight: 700; pointer-events: none; opacity: 0; transition: opacity .25s; z-index: 999; white-space: nowrap; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+// ── 褒め言葉 ───────────────────────────────────────────
+const PRAISE = {
+  open: [
+    'お疲れさま！今日も勉強してえらい！',
+    'お疲れ様！お腹すいてたら何か食べてからやろう！',
+    'おつかれさま！アプリ開いた時点で優勝やよ！',
+  ],
+  register: [
+    '登録お疲れ様！絶対覚えられるよ！',
+    '覚え方むずかしかったらぱちゃに聞いてみて！',
+    'いけるよ絶対！声出していこう！',
+  ],
+  correct: [
+    { text: '覚えててえらいよ！', big: false },
+    { text: '天才！！！', big: false },
+    { text: 'すごいじゃん！！', big: false },
+    { text: 'えらすぎて昇進！！！', big: false },
+    { text: '俺の伴侶がすごすぎる件', big: false },
+    { text: 'えらいofえらいofえらい', big: false },
+    { text: '神', big: true },
+  ],
+  wrong: [
+    '次は絶対覚えられるよ！！！大丈夫！！！',
+    '覚え方むずかしかったらぱちゃに聞いてみよう！',
+    '大丈夫、絶対この子とも仲良くなれるよ！！！',
+  ],
+  graduate: [
+    'おめでとう！！この単語は卒業だね！！',
+    '卒業おめでトゥース！！！！！👆',
+  ],
+  hintCorrect: [
+    'ヒントで思い出せるのえらすぎ！！',
+    '紐づけられてえらい！！！！',
+    '次は絶対ヒントなしで行けるよ！！！！！',
+    'ヒント使って覚えるのが一番賢い！！！',
+    'ヒントと一緒に覚えられてえらい！！',
+  ],
+  allDone: ['全単語卒業！えらすぎ！！！おいしいもの食べよう！！！！！'],
+};
+
+// ── 初期データ ─────────────────────────────────────────
+const SEED = [];
+
+// ── State ──────────────────────────────────────────────
+let W = JSON.parse(localStorage.getItem('vq') || JSON.stringify(SEED));
+W = W.map(w => ({ hint: '', ...w, correctCount: w.correctCount ?? w.streak ?? 0 }));
+if (W.some(w => w.id <= 10)) { W = W.filter(w => w.id > 10); save(); }
+
+let screen = 'home';
+let filter = 'all';
+let Q = null;
+let lastWordId = null;   // ① 連続同単語防止
+let quizStreak = 0;      // ③ 20問カウント
+let editId = null;
+let editFrom = 'list';   // 'list' | 'register'
+let editHintImg = null;
+let editClearImg = false;
+let lastRegisteredId = null; // 直前に登録した単語のID
+let ocrPairs = [];       // ④ OCR結果
+let ocrRawText = '';     // OCR生テキスト（フォールバック用）
+let ocrLoading = false;
+let openPraise = pick(PRAISE.open); // ホーム表示時のメッセージ（再render時に変わらないよう固定）
+
+// ── IndexedDB ──────────────────────────────────────────
+function openDB() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('vocabHints', 1);
+    r.onupgradeneeded = e => e.target.result.createObjectStore('images');
+    r.onsuccess = e => res(e.target.result);
+    r.onerror = rej;
+  });
+}
+async function saveHintImage(id, dataUrl) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('images', 'readwrite');
+    tx.objectStore('images').put(dataUrl, id);
+    tx.oncomplete = res; tx.onerror = rej;
+  });
+}
+async function getHintImage(id) {
+  const db = await openDB();
+  return new Promise(res => {
+    const r = db.transaction('images','readonly').objectStore('images').get(id);
+    r.onsuccess = () => res(r.result || null);
+    r.onerror = () => res(null);
+  });
+}
+async function deleteHintImage(id) {
+  const db = await openDB();
+  return new Promise(res => {
+    const tx = db.transaction('images','readwrite');
+    tx.objectStore('images').delete(id);
+    tx.oncomplete = res; tx.onerror = res;
+  });
+}
+
+// ── Utilities ──────────────────────────────────────────
+function save() { localStorage.setItem('vq', JSON.stringify(W)); }
+function exportData() {
+  const d = new Date();
+  const name = `vocab_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+  const blob = new Blob([JSON.stringify(W)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+  URL.revokeObjectURL(url);
+  toast('バックアップを保存したよ！');
+}
+function importData(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) { toast('ファイルが正しくないよ'); input.value = ''; return; }
+      if (!confirm(`${data.length}語のデータを読み込みます。現在のデータは上書きされます。よろしいですか？`)) { input.value = ''; return; }
+      W = data.map(w => ({ mastered: false, hint: '', ...w, correctCount: w.correctCount ?? 0 }));
+      save(); toast(`${W.length}語を復元したよ！`); render();
+    } catch { toast('読み込みに失敗したよ'); input.value = ''; }
+  };
+  reader.readAsText(file);
+}
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function fileToDataUrl(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = e => res(e.target.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+function dots(n, sm) {
+  const c = sm ? 'sdot' : 'dot';
+  return [0,1,2].map(i => `<span class="${c}${i < n ? ' on' : ''}"></span>`).join('');
+}
+
+// ── Navigation ─────────────────────────────────────────
+function go(s) {
+  screen = s;
+  if (s === 'quiz') { Q = null; buildQ(); return; }
+  if (s === 'home') openPraise = pick(PRAISE.open);
+  render();
+}
+async function goEdit(id, from) {
+  editId = id; editFrom = from || 'list'; editClearImg = false;
+  editHintImg = await getHintImage(id);
+  screen = 'edit'; render();
+}
+
+// ── Quiz ───────────────────────────────────────────────
+async function buildQ() {
+  if (W.length === 0) { Q = { type: 'none' }; render(); return; }
+  const pool = W.filter(w => !w.mastered);
+  if (pool.length === 0) { Q = { type: 'all_done' }; render(); return; }
+
+  // ① 連続同単語防止
+  let candidates = pool;
+  if (pool.length > 1 && lastWordId !== null)
+    candidates = pool.filter(w => w.id !== lastWordId);
+
+  const word = candidates[Math.floor(Math.random() * candidates.length)];
+  lastWordId = word.id;
+
+  const hintImg = await getHintImage(word.id);
+  Q = { word, revealed: false, answered: false, wasCorrect: null,
+        reachedThree: false, masterDecided: false, graduated: false,
+        hintImg, hintShown: false, praiseMsg: null, hintUsed: false };
+  render();
+}
+
+function revealFlip() {
+  if (Q.answered || Q.revealed) return;
+  Q.revealed = true; render();
+}
+
+function toggleHint() {
+  if (!Q.hintShown) Q.hintUsed = true;
+  Q.hintShown = !Q.hintShown; render();
+}
+
+function answerFlip(correct) {
+  if (Q.answered) return;
+  Q.answered = true; Q.wasCorrect = correct;
+  let p;
+  if (correct && Q.hintUsed) {
+    p = { text: pick(PRAISE.hintCorrect), big: false };
+  } else {
+    p = correct ? pick(PRAISE.correct) : { text: pick(PRAISE.wrong), big: false };
+  }
+  Q.praiseMsg = p;
+  const w = W.find(x => x.id === Q.word.id);
+  if (correct) {
+    w.correctCount = Math.min((w.correctCount || 0) + 1, 3);
+    if (w.correctCount >= 3) Q.reachedThree = true;
+  }
+  save(); render();
+}
+
+function confirmMastery() {
+  const w = W.find(x => x.id === Q.word.id);
+  w.mastered = true; Q.masterDecided = true; Q.graduated = true;
+  Q.gradMsg = pick(PRAISE.graduate);
+  save(); render();
+}
+
+function denyMastery() {
+  const w = W.find(x => x.id === Q.word.id);
+  w.correctCount = 2; Q.masterDecided = true; Q.graduated = false;
+  save(); render();
+}
+
+function nextQ() {
+  quizStreak++;
+  if (quizStreak >= 20) { // ③ 20問達成
+    quizStreak = 0;
+    Q = { type: 'rest' }; render(); return;
+  }
+  buildQ();
+}
+
+function continueQuiz() { buildQ(); }
+
+// ── Word CRUD ──────────────────────────────────────────
+async function addWord() {
+  const en = (document.getElementById('iw')?.value || '').trim();
+  const ja = (document.getElementById('im')?.value || '').trim();
+  const hint = (document.getElementById('ih')?.value || '').trim();
+  const imgFile = document.getElementById('ii')?.files[0];
+
+  if (!en || !ja) { toast('単語と意味を入力してください'); return; }
+  if (W.find(w => w.word.toLowerCase() === en.toLowerCase())) { toast('すでに登録されています'); return; }
+
+  const id = Date.now();
+  W.push({ id, word: en, meaning: ja, correctCount: 0, mastered: false, hint });
+  save();
+  if (imgFile) { const u = await fileToDataUrl(imgFile); await saveHintImage(id, u); }
+  lastRegisteredId = id;
+  toast(pick(PRAISE.register));
+  render();
+  setTimeout(() => document.getElementById('iw')?.focus(), 30);
+}
+
+async function delWord(id) {
+  const w = W.find(x => x.id === id);
+  if (!w || !confirm(`「${w.word}」を削除しますか？`)) return;
+  W = W.filter(x => x.id !== id);
+  await deleteHintImage(id);
+  save(); toast('削除しました'); render();
+}
+
+function graduateAll() {
+  if (!confirm('全ての単語を卒業済みにしますか？')) return;
+  W.forEach(w => { w.mastered = true; w.correctCount = 3; });
+  save(); toast('全部卒業おめでとう！！🎊'); render();
+}
+
+function ungraduate(id) {
+  const w = W.find(x => x.id === id);
+  if (!w || !confirm(`「${w.word}」を学習中に戻しますか？\n（正解カウントは0にリセットされます）`)) return;
+  w.mastered = false;
+  w.correctCount = 0;
+  save();
+  toast(`「${w.word}」を学習中に戻したよ！`);
+  render();
+}
+
+async function saveEdit() {
+  const w = W.find(x => x.id === editId);
+  w.hint = (document.getElementById('e-hint')?.value || '').trim();
+  if (editClearImg) { await deleteHintImage(editId); }
+  const f = document.getElementById('e-img')?.files[0];
+  if (f) { const u = await fileToDataUrl(f); await saveHintImage(editId, u); }
+  save(); toast('ヒントを保存したよ！');
+  if (editFrom === 'register') { lastRegisteredId = null; go('register'); }
+  else { go('list'); }
+}
+
+function clearEditImg() { editClearImg = true; editHintImg = null; render(); }
+
+function previewEditImg(input) {
+  const f = input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => { editHintImg = e.target.result; editClearImg = false; render(); };
+  r.readAsDataURL(f);
+}
+
+function previewRegImg(input) {
+  const f = input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    const prev = document.getElementById('reg-img-preview');
+    if (prev) { prev.src = e.target.result; prev.style.display = 'block'; }
+  };
+  r.readAsDataURL(f);
+}
+
+// ── OCR ④ ─────────────────────────────────────────────
+function loadTesseract() {
+  return new Promise((res, rej) => {
+    if (window.Tesseract) { res(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+}
+
+function parseOCR(text) {
+  // ~（ASCII）も～（全角）もひらがな・カタカナ・漢字・記号も対象
+  const JP = /[~〜～぀-鿿＀-￯　-〿]/;
+  const SKIP = /^(English|Japanese|Review|Day|単語|発音注意)/i;
+  const pairs = [];
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (SKIP.test(line)) { i++; continue; }
+
+    // ケース1：英語と日本語が同じ行（例: "improve ～を改善する 40 319"）
+    if (/^[a-zA-Z]/.test(line) && JP.test(line)) {
+      const word = (line.match(/^([a-zA-Z]+)/) || [])[1];
+      const jpIdx = line.search(JP);
+      if (word && jpIdx !== -1) {
+        const meaning = line.slice(jpIdx)
+          .replace(/\s+\d+\s+\d+\s*$/, '').replace(/\s+\d+\s*$/, '').trim();
+        if (meaning.length > 1) { pairs.push({ word: word.toLowerCase(), meaning }); i++; continue; }
+      }
+    }
+
+    // ケース2：英語のみの行、次行に日本語（OCRがセルを別行に分けた場合）
+    if (/^[a-zA-Z]{2,15}$/.test(line) && i + 1 < lines.length && JP.test(lines[i + 1])) {
+      const word = line.toLowerCase();
+      const next = lines[i + 1];
+      const jpIdx = next.search(JP);
+      if (jpIdx !== -1) {
+        const meaning = next.slice(jpIdx)
+          .replace(/\s+\d+\s+\d+\s*$/, '').replace(/\s+\d+\s*$/, '').trim();
+        if (meaning.length > 1) { pairs.push({ word, meaning }); i += 2; continue; }
+      }
+    }
+
+    i++;
+  }
+  return pairs;
+}
+
+async function startOCR(input) {
+  const file = input.files[0]; if (!file) return;
+  ocrLoading = true; ocrPairs = []; ocrRawText = ''; screen = 'ocr'; render();
+  try {
+    await loadTesseract();
+    const { data: { text } } = await Tesseract.recognize(file, 'eng+jpn');
+    ocrRawText = text;
+    ocrPairs = parseOCR(text).map((p, i) => ({ ...p, id: i }));
+  } catch(e) {
+    ocrRawText = '';
+    toast('読み取りに失敗しました。');
+  }
+  ocrLoading = false; render();
+}
+
+function removeOCRPair(i) {
+  ocrPairs.splice(i, 1); render();
+}
+
+async function confirmOCR() {
+  const rows = document.querySelectorAll('.ocr-pair');
+  let added = 0;
+  for (const row of rows) {
+    const w = row.querySelector('.ocr-word')?.value.trim();
+    const m = row.querySelector('.ocr-meaning')?.value.trim();
+    if (!w || !m) continue;
+    if (W.find(x => x.word.toLowerCase() === w.toLowerCase())) continue;
+    W.push({ id: Date.now() + added, word: w, meaning: m, correctCount: 0, mastered: false, hint: '' });
+    added++;
+    await new Promise(r => setTimeout(r, 1)); // ensure unique ids
+  }
+  save();
+  toast(`${added}語登録しました！`);
+  go('register');
+}
+
+// ── Screens ────────────────────────────────────────────
+function renderHome() {
+  const total = W.length, mastered = W.filter(w => w.mastered).length, learning = total - mastered;
+  return `
+    <div class="hdr"><h1>ぱちゃの激褒め英単語 ✨</h1></div>
+    <div class="welcome"><div class="w-emoji">🌟</div><div class="w-msg">${esc(openPraise)}</div></div>
+    <div class="howto">
+      <div class="howto-title">📖 つかいかた</div>
+      <div class="howto-step"><div class="step-num">1</div><div class="step-body"><div class="step-main">覚えられない単語を登録！</div><span class="step-badge">えらい ⭐</span></div></div>
+      <div class="howto-step"><div class="step-num">2</div><div class="step-body"><div class="step-main">テストする！</div><span class="step-badge">えらい ⭐</span></div></div>
+      <div class="howto-step"><div class="step-num">3</div><div class="step-body"><div class="step-main">3回正解できたら卒業！</div><span class="step-badge">とてもえらい 🌟🌟</span></div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n c-n">${total}</div><div class="stat-l">登録済み</div></div>
+      <div class="stat"><div class="stat-n c-y">${learning}</div><div class="stat-l">学習中</div></div>
+      <div class="stat"><div class="stat-n c-g">${mastered}</div><div class="stat-l">卒業済み</div></div>
+    </div>
+    <button class="btn btn-primary" onclick="go('quiz')"><span>✏️</span>テストする</button>
+    <button class="btn btn-ghost" onclick="go('register')"><span>➕</span>単語を登録する</button>
+    <button class="btn btn-ghost" onclick="go('list')"><span>📋</span>単語一覧</button>
+    <div class="divider"><span>データ管理</span></div>
+    <div class="row2">
+      <button class="btn btn-ghost btn-sm" onclick="exportData()"><span>💾</span>バックアップ</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('imp-inp').click()"><span>📂</span>復元<input type="file" id="imp-inp" accept=".json,application/json" style="display:none" onchange="importData(this)"></button>
+    </div>
+  `;
+}
+
+function renderRegister() {
+  const recent = [...W].reverse().slice(0, 3);
+  return `
+    <div class="hdr"><button class="back" onclick="go('home')">←</button><h2>単語を登録</h2></div>
+    <div class="card">
+      <div class="fg"><label>英単語</label><input type="text" id="iw" placeholder="例: ephemeral" autocomplete="off" autocapitalize="none"></div>
+      <div class="fg"><label>意味（日本語）</label><input type="text" id="im" placeholder="例: はかない、短命な"></div>
+      <div class="fg"><label>ヒント（任意）</label><textarea id="ih" placeholder="例: 同じ発音の単語、語源、覚え方メモ…"></textarea></div>
+      <div class="fg" style="margin-bottom:0">
+        <label>ヒント画像（任意）</label>
+        <div class="img-upload-area" onclick="document.getElementById('ii').click()">
+          <input type="file" id="ii" accept="image/*" onchange="previewRegImg(this)">
+          <div class="img-upload-label">📷 画像をタップして選択</div>
+          <img id="reg-img-preview" class="img-preview" style="display:none">
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="addWord()">登録する</button>
+    ${lastRegisteredId ? (() => {
+      const lw = W.find(x => x.id === lastRegisteredId);
+      return lw ? `
+        <div style="background:var(--yellow-light);border:1px solid #e8d060;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px">
+          <div style="flex:1;min-width:0">
+            <div style="font-size:.7rem;font-weight:800;color:var(--yellow-dark);margin-bottom:2px">✅ 登録完了</div>
+            <div style="font-weight:800;color:var(--navy);font-size:.95rem">${esc(lw.word)}</div>
+          </div>
+          <button class="btn btn-yellow btn-xs" onclick="goEdit(${lw.id},'register')">💡 ヒント追加</button>
+        </div>
+      ` : '';
+    })() : ''}
+    <div class="divider"><span>または</span></div>
+    <button class="btn btn-ghost" onclick="document.getElementById('ocr-input').click()">
+      <span>📷</span>画像から単語を取り込む
+      <input type="file" id="ocr-input" accept="image/*" style="display:none" onchange="startOCR(this)">
+    </button>
+    ${recent.length ? `
+      <div class="section-label" style="margin-top:12px">最近の登録</div>
+      ${recent.map(w => `<div class="recent-item"><div class="ri-en">${esc(w.word)}</div><div class="ri-ja">${esc(w.meaning)}</div></div>`).join('')}
+    ` : ''}
+  `;
+}
+
+function renderEdit() {
+  const w = W.find(x => x.id === editId);
+  if (!w) { go('list'); return ''; }
+  const backTarget = editFrom === 'register' ? "go('register')" : "go('list')";
+  return `
+    <div class="hdr"><button class="back" onclick="${backTarget}">←</button><h2>ヒントを編集</h2></div>
+    <div class="card" style="background:#f7f9fd;margin-bottom:8px;padding:14px 16px">
+      <div style="font-size:.68rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">単語</div>
+      <div style="font-weight:900;font-size:1.2rem;color:var(--navy)">${esc(w.word)}</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:3px">${esc(w.meaning)}</div>
+    </div>
+    <div class="card">
+      <div class="fg"><label>ヒントテキスト（語源・覚え方など）</label><textarea id="e-hint" placeholder="例：「im（否定）+ prove（承認）→ 承認されない状態を改善する」など…">${esc(w.hint || '')}</textarea></div>
+      <div class="fg" style="margin-bottom:0">
+        <label>ヒント画像（任意）</label>
+        ${editHintImg && !editClearImg ? `
+          <img src="${editHintImg}" class="img-preview" style="display:block;margin-bottom:8px">
+          <button class="img-clear-btn" onclick="clearEditImg()">🗑 画像を削除</button>
+        ` : `
+          <div class="img-upload-area" onclick="document.getElementById('e-img').click()">
+            <input type="file" id="e-img" accept="image/*" onchange="previewEditImg(this)">
+            <div class="img-upload-label">📷 画像をタップして選択</div>
+          </div>
+        `}
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveEdit()">保存する</button>
+  `;
+}
+
+function renderOCR() {
+  if (ocrLoading) return `
+    <div class="hdr"><button class="back" onclick="go('register')">←</button><h2>画像から取り込む</h2></div>
+    <div class="ocr-loading"><div class="spin">⚙️</div><p>画像を読み取り中…<br>少し待ってね！</p></div>
+  `;
+  return `
+    <div class="hdr"><button class="back" onclick="go('register')">←</button><h2>画像から取り込む</h2></div>
+    <div class="ocr-count">${ocrPairs.length}語を検出しました。確認・修正して登録してください。</div>
+    ${ocrPairs.length === 0 ? `
+      <div class="empty"><div class="ico">🔍</div><p>自動検出できませんでした</p></div>
+      ${ocrRawText ? `
+        <div class="card">
+          <div style="font-size:.72rem;font-weight:800;color:var(--muted);margin-bottom:8px">📄 OCR生テキスト（参考）</div>
+          <textarea style="font-size:.78rem;height:160px;color:var(--muted)">${esc(ocrRawText)}</textarea>
+          <div style="font-size:.72rem;color:var(--muted);margin-top:8px">↑ このテキストをもとに、下のフォームで手動登録してください</div>
+        </div>
+        <button class="btn btn-ghost" onclick="go('register')">手動で登録する</button>
+      ` : ''}
+    ` : `
+      <div style="margin-bottom:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:6px;padding:0 4px">
+          <div style="font-size:.68rem;color:var(--muted);font-weight:800;text-transform:uppercase">英語</div>
+          <div style="font-size:.68rem;color:var(--muted);font-weight:800;text-transform:uppercase">日本語</div>
+          <div></div>
+        </div>
+        ${ocrPairs.map((p, i) => `
+          <div class="ocr-pair">
+            <input class="ocr-word" value="${esc(p.word)}" placeholder="英語" autocapitalize="none">
+            <input class="ocr-meaning" value="${esc(p.meaning)}" placeholder="日本語">
+            <button class="remove-btn" onclick="removeOCRPair(${i})">✕</button>
+          </div>
+        `).join('')}
+      </div>
+      <button class="btn btn-primary" onclick="confirmOCR()">✓ まとめて登録する</button>
+    `}
+  `;
+}
+
+function renderQuiz() {
+  if (!Q) { buildQ(); return '<div style="text-align:center;padding:60px;color:var(--muted)">読み込み中…</div>'; }
+
+  if (Q.type === 'none') return `
+    <div class="hdr"><button class="back" onclick="go('home')">←</button><h2>テスト</h2></div>
+    <div class="empty"><div class="ico">📝</div><p>まず単語を登録してください</p><button class="btn btn-primary" style="width:auto;padding:12px 28px" onclick="go('register')">登録する</button></div>
+  `;
+
+  if (Q.type === 'all_done') return `
+    <div class="hdr"><button class="back" onclick="go('home')">←</button><h2>テスト</h2></div>
+    <div class="celeb"><div class="ico">🎊</div><h2>${esc(pick(PRAISE.allDone))}</h2><p>登録されている単語をすべてマスターしました</p><button class="btn btn-ghost" style="width:auto;padding:12px 28px" onclick="go('register')">新しい単語を追加</button></div>
+  `;
+
+  if (Q.type === 'rest') return `
+    <div class="hdr"><button class="back" onclick="go('home')">←</button><h2>テスト</h2></div>
+    <div class="rest-card"><div class="r-emoji">🌸</div><div class="r-title">たくさんやってとてもえらい！</div><div class="r-sub">お疲れ様、少し休憩する？</div></div>
+    <button class="btn btn-yellow" onclick="continueQuiz()">💪 もうちょっとやる！</button>
+    <button class="btn btn-ghost" onclick="go('home')">☕ 少し休む！</button>
+  `;
+
+  const w = Q.word;
+  const cur = W.find(x => x.id === w.id);
+  const remaining = W.filter(x => !x.mastered).length;
+  const count = cur ? cur.correctCount : 0;
+
+  if (Q.graduated) return `
+    <div class="hdr"><button class="back" onclick="go('home')">←</button><h2>テスト</h2></div>
+    <div class="q-sub">学習中 ${remaining}語</div>
+    <div class="graduation"><div class="g-emoji">🎊🎉🎊</div><div class="g-title">${esc(Q.gradMsg)}</div><div class="g-word" style="margin-top:8px">${esc(w.word)} — ${esc(w.meaning)}</div></div>
+    <button class="btn btn-primary" onclick="nextQ()">次の問題 →</button>
+  `;
+
+  const hasHint = w.hint || Q.hintImg;
+  let hintArea = '';
+  if (hasHint) {
+    if (Q.hintShown) {
+      hintArea = `
+        <button class="hint-toggle" onclick="toggleHint()">💡 ヒントを閉じる</button>
+        <div class="hint-area">
+          <div class="hint-area-title">💡 ヒント</div>
+          ${w.hint ? `<div class="hint-text-display">${esc(w.hint)}</div>` : ''}
+          ${Q.hintImg ? `<img src="${Q.hintImg}" class="hint-img-display">` : ''}
+        </div>
+      `;
+    } else {
+      hintArea = `<button class="hint-toggle" onclick="toggleHint()">💡 ヒントを見る</button>`;
+    }
+  }
+
+  let body = '';
+
+  if (!Q.revealed) {
+    body = `
+      <div class="word-card" onclick="revealFlip()">
+        <div class="word-en">${esc(w.word)}</div>
+        <div class="tap-hint">タップして答えを見る 👆</div>
+      </div>
+      <div class="progress">${dots(count, false)}<span class="progress-label">${count}/3</span></div>
+      ${hintArea}
+    `;
+  } else if (!Q.answered) {
+    body = `
+      <div class="word-card no-tap"><div class="word-en">${esc(w.word)}</div></div>
+      <div class="progress">${dots(count, false)}<span class="progress-label">${count}/3</span></div>
+      ${hintArea}
+      <div class="meaning-box"><div class="meaning-label">意味</div><div class="meaning-text">${esc(w.meaning)}</div><div class="meaning-question">覚えてた？</div></div>
+      <div class="row2">
+        <button class="btn btn-green" onclick="answerFlip(true)">✓ 覚えてた！</button>
+        <button class="btn btn-red"   onclick="answerFlip(false)">✗ 忘れてた</button>
+      </div>
+    `;
+  } else {
+    const newCount = cur ? cur.correctCount : 0;
+    const pm = Q.praiseMsg;
+    const encClass = pm.big ? 'encourage enc-good enc-god' : 'encourage enc-good';
+    const wrongClass = 'encourage enc-ok';
+
+    let feedback = Q.wasCorrect
+      ? `<div class="${encClass}">${esc(pm.text)}</div>`
+      : `<div class="${wrongClass}">${esc(pm.text)}</div>`;
+
+    let nextArea = '';
+    if (Q.wasCorrect && Q.reachedThree && !Q.masterDecided) {
+      nextArea = `
+        <div class="mastery-check">
+          <div class="mc-emoji">⭐</div>
+          <div class="mc-title">合計3回正解したよ！</div>
+          <div class="mc-sub">この単語、もう覚えた？</div>
+          <div class="row2">
+            <button class="btn btn-yellow btn-sm" onclick="confirmMastery()">覚えた！🎉</button>
+            <button class="btn btn-navy-light btn-sm" onclick="denyMastery()">まだかも…</button>
+          </div>
+        </div>
+      `;
+    } else {
+      nextArea = `<button class="btn btn-primary" onclick="nextQ()">次の問題 →</button>`;
+    }
+
+    body = `
+      <div class="word-card no-tap"><div class="word-en">${esc(w.word)}</div></div>
+      <div class="progress">${dots(newCount, false)}<span class="progress-label">${newCount}/3</span></div>
+      <div class="meaning-box" style="margin-bottom:12px"><div class="meaning-label">意味</div><div class="meaning-text">${esc(w.meaning)}</div></div>
+      ${feedback}
+      ${nextArea}
+    `;
+  }
+
+  return `
+    <div class="hdr"><button class="back" onclick="go('home')">←</button><h2>テスト</h2></div>
+    <div class="q-sub">学習中 ${remaining}語</div>
+    ${body}
+  `;
+}
+
+function renderList() {
+  let list = W;
+  if (filter === 'learning') list = W.filter(w => !w.mastered);
+  if (filter === 'mastered') list = W.filter(w => w.mastered);
+
+  const items = list.length === 0
+    ? `<div class="empty"><div class="ico">🔍</div><p>該当する単語がありません</p></div>`
+    : list.map(w => `
+      <div class="witem">
+        <div class="witem-text">
+          <div class="witem-en">${esc(w.word)}</div>
+          <div class="witem-ja">${esc(w.meaning)}</div>
+        </div>
+        ${w.mastered ? `<span class="badge">卒業✨</span>` : `<div class="sdots">${dots(w.correctCount||0,true)}</div>`}
+        <div class="witem-actions">
+          ${w.mastered ? `<button class="icon-btn" onclick="ungraduate(${w.id})" title="学習中に戻す">↩️</button>` : ''}
+          <button class="icon-btn" onclick="goEdit(${w.id})">✏️</button>
+          <button class="icon-btn" onclick="delWord(${w.id})">🗑</button>
+        </div>
+      </div>
+    `).join('');
+
+  return `
+    <div class="hdr"><button class="back" onclick="go('home')">←</button><h2>単語一覧 <span style="font-size:.82rem;color:var(--muted);font-weight:600">${W.length}語</span></h2></div>
+    <div class="tabs">
+      <button class="tab ${filter==='all'?'on':''}" onclick="filter='all';render()">全て</button>
+      <button class="tab ${filter==='learning'?'on':''}" onclick="filter='learning';render()">学習中</button>
+      <button class="tab ${filter==='mastered'?'on':''}" onclick="filter='mastered';render()">卒業済み</button>
+    </div>
+    ${W.filter(w => !w.mastered).length > 0 ? `<div style="text-align:right;margin-bottom:10px"><button style="background:none;border:none;font-size:.75rem;color:var(--muted);font-weight:700;cursor:pointer;padding:4px 8px" onclick="graduateAll()">全部卒業にする ✨</button></div>` : ''}
+    ${W.length === 0
+      ? `<div class="empty"><div class="ico">📝</div><p>単語がまだ登録されていません</p><button class="btn btn-primary" style="width:auto;padding:12px 28px" onclick="go('register')">登録する</button></div>`
+      : items}
+  `;
+}
+
+// ── Render ─────────────────────────────────────────────
+function render() {
+  const map = { home: renderHome, register: renderRegister, edit: renderEdit, ocr: renderOCR, quiz: renderQuiz, list: renderList };
+  document.getElementById('app').innerHTML = (map[screen] || renderHome)();
+}
+
+// Enter key in register
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || screen !== 'register') return;
+  const iw = document.getElementById('iw'), im = document.getElementById('im');
+  if (!iw || !im) return;
+  if (document.activeElement === iw) im.focus();
+  else if (document.activeElement === im) document.getElementById('ih')?.focus();
+});
+
+render();
+</script>
+</body>
+</html>
